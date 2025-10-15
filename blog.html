@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog - TravelWise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+         nav {
+      background-color: #333;
+      overflow: hidden;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      margin: 0;
+    }
+
+    nav ul li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #555;
+    }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .blog-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(238, 90, 36, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #4834d4, #686de0);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #686de0, #4834d4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 52, 212, 0.3);
+        }
+        
+        .category-active {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .featured-gradient {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+        }
+        
+        .search-focus:focus {
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-full">
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="tips.html">Travel Tips</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center py-16 px-4">
+        <h1 class="text-5xl font-bold text-white mb-6">📝 Travel Stories & Insights</h1>
+        <p class="text-xl text-white opacity-90 mb-8 max-w-3xl mx-auto">
+            Discover inspiring travel stories, destination guides, and insider tips from our community of 
+            passionate travelers. Get inspired for your next adventure!
+        </p>
+        
+        <!-- Search Bar -->
+        <div class="max-w-md mx-auto mb-8">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="search-input"
+                    placeholder="Search articles..." 
+                    class="w-full px-4 py-3 pl-12 rounded-full bg-white bg-opacity-20 text-white placeholder-white placeholder-opacity-70 border border-white border-opacity-30 search-focus outline-none"
+                    onkeyup="searchArticles()"
+                >
+                <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white opacity-70">
+                    🔍
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="filterPosts('all')" class="category-btn category-active px-6 py-2 rounded-full font-medium transition-all duration-300">
+                All Posts
+            </button>
+            <button onclick="filterPosts('destinations')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                🏝️ Destinations
+            </button>
+            <button onclick="filterPosts('guides')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                📖 Guides
+            </button>
+            <button onclick="filterPosts('stories')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                📚 Stories
+            </button>
+            <button onclick="filterPosts('tips')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                💡 Tips
+            </button>
+        </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="max-w-6xl mx-auto px-4 mb-12">
+        <div class="blog-card card-hover rounded-2xl overflow-hidden">
+            <div class="md:flex">
+                <div class="md:w-1/2 featured-gradient p-8 flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">🏔️</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Featured Article</h3>
+                        <p class="text-gray-600">Most Popular This Week</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 p-8">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Featured</span>
+                        <span class="ml-3 text-gray-500 text-sm">March 15, 2024</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">The Ultimate Guide to Solo Travel in Nepal</h2>
+                    <p class="text-gray-600 mb-6">
+                        Discover the breathtaking beauty of Nepal through the eyes of a solo traveler. From trekking 
+                        in the Himalayas to exploring ancient temples in Kathmandu, this comprehensive guide covers 
+                        everything you need to know for an unforgettable solo adventure.
+                    </p>
+                    <button onclick="readArticle('featured')" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">
+                        Read Full Article →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts Grid -->
+    <section class="max-w-6xl mx-auto px-4 pb-16">
+        <div id="posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Destinations Posts -->
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-destinations category-all" data-title="hidden gems tokyo japan culture food">
+                <div class="bg-gradient-to-br from-pink-400 to-purple-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🏮</div>
+                        <div class="font-semibold">Tokyo, Japan</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Destinations</span>
+                        <span class="ml-2 text-gray-500 text-sm">March 12, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Hidden Gems of Tokyo: Beyond the Tourist Trail</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Explore Tokyo's secret neighborhoods, local eateries, and cultural experiences that most tourists never discover.
+                    </p>
+                    <button onclick="readArticle('tokyo')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-guides category-all" data-title="budget travel europe backpacking money saving tips">
+                <div class="bg-gradient-to-br from-green-400 to-blue-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🎒</div>
+                        <div class="font-semibold">Budget Travel</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Guides</span>
+                        <span class="ml-2 text-gray-500 text-sm">March 10, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Backpacking Europe on $50 a Day</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Complete guide to exploring Europe affordably with accommodation, food, and transport tips.
+                    </p>
+                    <button onclick="readArticle('europe-budget')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-stories category-all" data-title="solo female travel safety empowerment adventure">
+                <div class="bg-gradient-to-br from-purple-400 to-pink-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">👩‍🦱</div>
+                        <div class="font-semibold">Solo Female Travel</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Stories</span>
+                        <span class="ml-2 text-gray-500 text-sm">March 8, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">My Solo Journey Through South America</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        A personal account of empowerment, challenges, and incredible experiences traveling alone as a woman.
+                    </p>
+                    <button onclick="readArticle('solo-female')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-tips category-all" data-title="photography travel camera tips techniques">
+                <div class="bg-gradient-to-br from-yellow-400 to-orange-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">📸</div>
+                        <div class="font-semibold">Photography</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Tips</span>
+                        <span class="ml-2 text-gray-500 text-sm">March 5, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Travel Photography: Capturing Perfect Moments</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Essential techniques and gear recommendations for taking stunning travel photos with any camera.
+                    </p>
+                    <button onclick="readArticle('photography')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-destinations category-all" data-title="iceland northern lights aurora adventure winter">
+                <div class="bg-gradient-to-br from-blue-400 to-indigo-600 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🌌</div>
+                        <div class="font-semibold">Iceland</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Destinations</span>
+                        <span class="ml-2 text-gray-500 text-sm">March 3, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Chasing Northern Lights in Iceland</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Best locations, timing, and photography tips for witnessing the magical Aurora Borealis in Iceland.
+                    </p>
+                    <button onclick="readArticle('iceland')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-guides category-all" data-title="digital nomad remote work travel lifestyle">
+                <div class="bg-gradient-to-br from-teal-400 to-cyan-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">💻</div>
+                        <div class="font-semibold">Digital Nomad</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Guides</span>
+                        <span class="ml-2 text-gray-500 text-sm">March 1, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Digital Nomad Essentials: Work While You Travel</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Complete guide to maintaining productivity and work-life balance while traveling the world.
+                    </p>
+                    <button onclick="readArticle('digital-nomad')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-stories category-all" data-title="family travel kids children adventure tips">
+                <div class="bg-gradient-to-br from-red-400 to-pink-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">👨‍👩‍👧‍👦</div>
+                        <div class="font-semibold">Family Travel</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Stories</span>
+                        <span class="ml-2 text-gray-500 text-sm">February 28, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Traveling with Kids: Our African Safari Adventure</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        How we planned and executed an unforgettable family safari in Kenya with children aged 6 and 10.
+                    </p>
+                    <button onclick="readArticle('family-safari')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-tips category-all" data-title="sustainable travel eco friendly responsible tourism">
+                <div class="bg-gradient-to-br from-green-500 to-emerald-600 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🌱</div>
+                        <div class="font-semibold">Sustainable Travel</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Tips</span>
+                        <span class="ml-2 text-gray-500 text-sm">February 25, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Sustainable Travel: Leave Only Footprints</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Practical tips for reducing your environmental impact while traveling and supporting local communities.
+                    </p>
+                    <button onclick="readArticle('sustainable')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+
+            <article class="blog-card card-hover rounded-xl overflow-hidden category-destinations category-all" data-title="bali indonesia culture temples beaches food">
+                <div class="bg-gradient-to-br from-orange-400 to-red-500 h-48 flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <div class="text-4xl mb-2">🏝️</div>
+                        <div class="font-semibold">Bali, Indonesia</div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Destinations</span>
+                        <span class="ml-2 text-gray-500 text-sm">February 22, 2024</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Bali Beyond the Beaches: Cultural Immersion</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Discover authentic Balinese culture through temple visits, traditional ceremonies, and local cooking classes.
+                    </p>
+                    <button onclick="readArticle('bali')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                        Read More →
+                    </button>
+                </div>
+            </article>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-12">
+            <button onclick="loadMorePosts()" class="btn-secondary text-white px-8 py-3 rounded-full font-semibold">
+                Load More Articles 📚
+            </button>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="max-w-4xl mx-auto px-4 py-16">
+        <div class="blog-card rounded-2xl p-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">📬 Never Miss an Adventure</h2>
+            <p class="text-gray-600 mb-6">
+                Subscribe to our newsletter and get the latest travel stories, tips, and destination guides 
+                delivered straight to your inbox every week.
+            </p>
+            <div class="max-w-md mx-auto flex gap-3">
+                <input 
+                    type="email" 
+                    placeholder="Enter your email..." 
+                    class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                    id="newsletter-email"
+                >
+                <button onclick="subscribeNewsletter()" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div id="article-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-96 overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="article-title" class="text-2xl font-bold text-gray-800"></h2>
+                    <button onclick="closeArticle()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+                </div>
+                <div id="article-content" class="text-gray-600 leading-relaxed"></div>
+                <div class="mt-6 flex gap-3">
+                    <button onclick="closeArticle()" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">
+                        Close Article
+                    </button>
+                    <button onclick="shareArticle()" class="bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                        Share 📤
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter posts by category
+        function filterPosts(category) {
+            const allPosts = document.querySelectorAll('.blog-card');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            
+            // Update active button
+            categoryBtns.forEach(btn => {
+                btn.classList.remove('category-active');
+                btn.classList.add('bg-white', 'bg-opacity-20', 'text-white');
+            });
+            
+            event.target.classList.add('category-active');
+            event.target.classList.remove('bg-white', 'bg-opacity-20', 'text-white');
+            
+            // Show/hide posts
+            allPosts.forEach(post => {
+                if (category === 'all' || post.classList.contains(`category-${category}`)) {
+                    post.style.display = 'block';
+                    post.classList.add('fade-in');
+                } else {
+                    post.style.display = 'none';
+                }
+            });
+        }
+
+        // Search articles
+        function searchArticles() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const articles = document.querySelectorAll('.blog-card');
+            
+            articles.forEach(article => {
+                const title = article.querySelector('h3').textContent.toLowerCase();
+                const content = article.querySelector('p').textContent.toLowerCase();
+                const keywords = article.getAttribute('data-title') || '';
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm) || keywords.includes(searchTerm)) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+        }
+
+        // Article content data
+        const articles = {
+            featured: {
+                title: "🏔️ The Ultimate Guide to Solo Travel in Nepal",
+                content: "Nepal offers an incredible solo travel experience with its stunning mountain landscapes, rich culture, and welcoming people. This comprehensive guide covers everything from trekking permits and safety tips to cultural etiquette and must-visit destinations. Whether you're planning to trek to Everest Base Camp or explore the temples of Kathmandu, this guide will help you navigate Nepal confidently and safely as a solo traveler."
+            },
+            tokyo: {
+                title: "🏮 Hidden Gems of Tokyo: Beyond the Tourist Trail",
+                content: "While Tokyo's famous attractions are worth visiting, the city's true magic lies in its hidden neighborhoods and local experiences. Discover quiet temples tucked between skyscrapers, family-run restaurants serving incredible ramen, and traditional markets where locals shop. This guide takes you through Yanaka's old-world charm, Kagurazaka's geisha district, and the quirky subcultures of Harajuku's back streets."
+            },
+            "europe-budget": {
+                title: "🎒 Backpacking Europe on $50 a Day",
+                content: "Traveling through Europe doesn't have to break the bank. With careful planning and smart choices, you can explore multiple countries on just $50 per day. This guide covers budget accommodation options, affordable transportation methods, free activities in major cities, and money-saving tips for food and entertainment. Learn how to make the most of your European adventure without compromising on experiences."
+            },
+            "solo-female": {
+                title: "👩‍🦱 My Solo Journey Through South America",
+                content: "Traveling alone as a woman through South America was both challenging and incredibly rewarding. This personal account shares the highs and lows of a 3-month solo journey from Colombia to Argentina. Learn about safety precautions, cultural insights, amazing people met along the way, and how solo travel can be a transformative experience that builds confidence and independence."
+            },
+            photography: {
+                title: "📸 Travel Photography: Capturing Perfect Moments",
+                content: "Great travel photos tell stories and preserve memories. This comprehensive guide covers essential photography techniques, from composition rules and lighting tips to gear recommendations for different types of travel. Learn how to photograph landscapes, portraits, street scenes, and cultural events while being respectful of local customs and privacy."
+            },
+            iceland: {
+                title: "🌌 Chasing Northern Lights in Iceland",
+                content: "The Northern Lights are one of nature's most spectacular displays, and Iceland offers some of the best viewing opportunities. This guide covers the best times to visit, optimal locations away from light pollution, weather considerations, and photography techniques for capturing the aurora. Plus, discover what else to do in Iceland during the dark winter months."
+            }
+        };
+
+        // Show article modal
+        function readArticle(articleId) {
+            const article = articles[articleId];
+            if (article) {
+                document.getElementById('article-title').textContent = article.title;
+                document.getElementById('article-content').textContent = article.content;
+                document.getElementById('article-modal').classList.remove('hidden');
+                document.getElementById('article-modal').classList.add('flex');
+            }
+        }
+
+        // Close article modal
+        function closeArticle() {
+            document.getElementById('article-modal').classList.add('hidden');
+            document.getElementById('article-modal').classList.remove('flex');
+        }
+
+        // Share article
+        function shareArticle() {
+            const title = document.getElementById('article-title').textContent;
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: 'Check out this amazing travel article!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const url = window.location.href;
+                navigator.clipboard.writeText(`${title} - ${url}`).then(() => {
+                    alert('Article link copied to clipboard! 📋');
+                });
+            }
+        }
+
+        // Subscribe to newsletter
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletter-email').value;
+            if (email && email.includes('@')) {
+                alert(`🎉 Thanks for subscribing with ${email}! You'll receive our weekly travel newsletter soon.`);
+                document.getElementById('newsletter-email').value = '';
+            } else {
+                alert('Please enter a valid email address! 📧');
+            }
+        }
+
+        // Load more posts (placeholder)
+        function loadMorePosts() {
+            alert('📚 Loading more amazing travel articles! In a real website, this would fetch additional blog posts from your database.');
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const articleModal = document.getElementById('article-modal');
+            if (event.target === articleModal) {
+                closeArticle();
+            }
+        });
+
+        // Add fade-in animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.blog-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('fade-in');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Run once on load
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ec1a2441ff59cc',t:'MTc2MDQ5NzYwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

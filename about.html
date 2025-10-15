@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TravelWise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+         nav {
+      background-color: #333;
+      overflow: hidden;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      margin: 0;
+    }
+
+    nav ul li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #555;
+    }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .team-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(238, 90, 36, 0.3);
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-full">
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="tips.html">Travel Tips</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center py-20 px-4 fade-in">
+        <h1 class="text-5xl font-bold text-white mb-6">About TravelWise</h1>
+        <p class="text-xl text-white opacity-90 mb-8 max-w-3xl mx-auto">
+            We're passionate travelers on a mission to make your adventures safer, smarter, and more memorable. 
+            Our expert team has explored over 100 countries and we're here to share our knowledge with you.
+        </p>
+        <button onclick="scrollToStory()" class="btn-primary text-white px-8 py-3 rounded-full font-semibold">
+            Our Story 📖
+        </button>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="stat-card rounded-xl p-6 text-center">
+                <div class="text-4xl font-bold text-white mb-2">100+</div>
+                <div class="text-white opacity-80">Countries Explored</div>
+            </div>
+            <div class="stat-card rounded-xl p-6 text-center">
+                <div class="text-4xl font-bold text-white mb-2">50K+</div>
+                <div class="text-white opacity-80">Happy Travelers</div>
+            </div>
+            <div class="stat-card rounded-xl p-6 text-center">
+                <div class="text-4xl font-bold text-white mb-2">500+</div>
+                <div class="text-white opacity-80">Travel Tips Shared</div>
+            </div>
+            <div class="stat-card rounded-xl p-6 text-center">
+                <div class="text-4xl font-bold text-white mb-2">10+</div>
+                <div class="text-white opacity-80">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story-section" class="max-w-4xl mx-auto px-4 py-16">
+        <div class="team-card rounded-2xl p-8 mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">🌟 Our Story</h2>
+            <div class="text-gray-600 leading-relaxed space-y-4">
+                <p>
+                    TravelWise was born from a simple idea: travel should be accessible, safe, and enriching for everyone. 
+                    Our founders, Sarah and Mike, met while backpacking through Southeast Asia in 2014. Despite being 
+                    experienced travelers, they both made costly mistakes that could have been easily avoided with the right guidance.
+                </p>
+                <p>
+                    After countless conversations with fellow travelers who shared similar experiences, they realized there 
+                    was a gap in practical, real-world travel advice. Most travel websites focused on destinations and bookings, 
+                    but few provided the essential tips that could make or break a trip.
+                </p>
+                <p>
+                    Since launching TravelWise in 2018, we've helped over 50,000 travelers explore the world more confidently. 
+                    Our team of travel experts, local guides, and cultural consultants work together to provide you with 
+                    tested, practical advice that actually works in real situations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Values -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-white text-center mb-12">Our Mission & Values</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="team-card card-hover rounded-xl p-6 text-center">
+                <div class="text-4xl mb-4">🎯</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Our Mission</h3>
+                <p class="text-gray-600">
+                    To empower travelers with practical knowledge and cultural insights that transform trips 
+                    from stressful to spectacular, making the world more accessible to everyone.
+                </p>
+            </div>
+            <div class="team-card card-hover rounded-xl p-6 text-center">
+                <div class="text-4xl mb-4">🤝</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Cultural Respect</h3>
+                <p class="text-gray-600">
+                    We believe in responsible travel that respects local cultures, supports communities, 
+                    and preserves destinations for future generations to enjoy.
+                </p>
+            </div>
+            <div class="team-card card-hover rounded-xl p-6 text-center">
+                <div class="text-4xl mb-4">✨</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Authentic Experiences</h3>
+                <p class="text-gray-600">
+                    We promote genuine connections with places and people, encouraging travelers to 
+                    go beyond tourist attractions and discover authentic local experiences.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-white text-center mb-12">Meet Our Travel Experts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Team Member 1 -->
+            <div class="team-card card-hover rounded-xl p-6 text-center">
+                <div class="w-24 h-24 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    👩‍💼
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Sarah Chen</h3>
+                <p class="text-blue-600 font-medium mb-3">Co-Founder & Travel Safety Expert</p>
+                <p class="text-gray-600 text-sm">
+                    Former travel insurance investigator with 15 years of experience. 
+                    Specializes in travel safety and emergency preparedness across 80+ countries.
+                </p>
+                <div class="mt-4 flex justify-center space-x-2">
+                    <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">Safety Expert</span>
+                    <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">80+ Countries</span>
+                </div>
+            </div>
+
+            <!-- Team Member 2 -->
+            <div class="team-card card-hover rounded-xl p-6 text-center">
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-teal-500 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    👨‍💻
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Mike Rodriguez</h3>
+                <p class="text-blue-600 font-medium mb-3">Co-Founder & Budget Travel Specialist</p>
+                <p class="text-gray-600 text-sm">
+                    Digital nomad and budget travel expert who's mastered the art of traveling 
+                    comfortably on any budget. Lived in 25+ countries over 8 years.
+                </p>
+                <div class="mt-4 flex justify-center space-x-2">
+                    <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded-full text-xs">Budget Expert</span>
+                    <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs">Digital Nomad</span>
+                </div>
+            </div>
+
+            <!-- Team Member 3 -->
+            <div class="team-card card-hover rounded-xl p-6 text-center">
+                <div class="w-24 h-24 bg-gradient-to-br from-green-400 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                    👩‍🎓
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Dr. Aisha Patel</h3>
+                <p class="text-blue-600 font-medium mb-3">Cultural Consultant & Language Expert</p>
+                <p class="text-gray-600 text-sm">
+                    PhD in Cultural Anthropology, speaks 7 languages fluently. 
+                    Helps travelers navigate cultural differences with respect and confidence.
+                </p>
+                <div class="mt-4 flex justify-center space-x-2">
+                    <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">7 Languages</span>
+                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">PhD Cultural</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="max-w-4xl mx-auto px-4 py-16">
+        <div class="team-card rounded-2xl p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Why Choose TravelWise?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">✅</div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Real-World Tested</h4>
+                        <p class="text-gray-600 text-sm">Every tip is personally tested by our team in real travel situations.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">🌍</div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Global Expertise</h4>
+                        <p class="text-gray-600 text-sm">Our team has collective experience across all continents and travel styles.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">📱</div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Always Updated</h4>
+                        <p class="text-gray-600 text-sm">We continuously update our advice based on current travel conditions.</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">💝</div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-1">Community Driven</h4>
+                        <p class="text-gray-600 text-sm">We listen to our community and incorporate feedback from real travelers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="text-center py-16 px-4">
+        <h2 class="text-3xl font-bold text-white mb-6">Ready to Travel Smarter?</h2>
+        <p class="text-lg text-white opacity-90 mb-8 max-w-2xl mx-auto">
+            Join thousands of travelers who trust TravelWise for their adventures. 
+            Start exploring our comprehensive travel tips today!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="goToTips()" class="btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                Explore Travel Tips 🚀
+            </button>
+            <button onclick="showContact()" class="bg-white bg-opacity-20 text-white px-8 py-3 rounded-full font-semibold hover:bg-opacity-30 transition-all duration-300">
+                Get In Touch 📧
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">📧 Get In Touch</h2>
+                <button onclick="closeContact()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            <div class="space-y-4 text-gray-600">
+                <div class="flex items-center space-x-3">
+                    <span class="text-xl">📧</span>
+                    <span>hello@travelwise.com</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-xl">🐦</span>
+                    <span>@TravelWiseOfficial</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-xl">📱</span>
+                    <span>@travelwise_official</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-xl">💼</span>
+                    <span>TravelWise Company</span>
+                </div>
+            </div>
+            <button onclick="closeContact()" class="mt-6 btn-primary text-white px-6 py-2 rounded-lg font-semibold w-full">
+                Thanks! 👍
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll to story section
+        function scrollToStory() {
+            document.getElementById('story-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Navigate to tips page (placeholder)
+        function goToTips() {
+            alert('🚀 Redirecting to Travel Tips page! In a real website, this would navigate to your tips page.');
+        }
+
+        // Show contact modal
+        function showContact() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+            document.getElementById('contact-modal').classList.add('flex');
+        }
+
+        // Close contact modal
+        function closeContact() {
+            document.getElementById('contact-modal').classList.add('hidden');
+            document.getElementById('contact-modal').classList.remove('flex');
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const contactModal = document.getElementById('contact-modal');
+            if (event.target === contactModal) {
+                closeContact();
+            }
+        });
+
+        // Add fade-in animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.team-card, .stat-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('fade-in');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll(); // Run once on load
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ec199b639459cc',t:'MTc2MDQ5NzU4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Tips - Your Ultimate Travel Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+         nav {
+      background-color: #333;
+      overflow: hidden;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    nav ul li {
+      margin: 0;
+    }
+
+    nav ul li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 14px 20px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover {
+      background-color: #555;
+    }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .tip-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(238, 90, 36, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #4834d4, #686de0);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(45deg, #686de0, #4834d4);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 52, 212, 0.3);
+        }
+        
+        .category-active {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-full">
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="tips.html">Travel Tips</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-center py-16 px-4">
+        <h1 class="text-5xl font-bold text-white mb-6">🌍 Essential Travel Tips</h1>
+        <p class="text-xl text-white opacity-90 mb-8 max-w-2xl mx-auto">
+            Discover expert advice to make your journeys safer, smarter, and more memorable. 
+            From packing hacks to cultural insights, we've got you covered!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button onclick="scrollToTips()" class="btn-primary text-white px-8 py-3 rounded-full font-semibold">
+                Explore Tips 🚀
+            </button>
+            <button onclick="showQuickGuide()" class="btn-secondary text-white px-8 py-3 rounded-full font-semibold">
+                Quick Guide 📋
+            </button>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="max-w-6xl mx-auto px-4 mb-8">
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="filterTips('all')" class="category-btn category-active px-6 py-2 rounded-full font-medium transition-all duration-300">
+                All Tips
+            </button>
+            <button onclick="filterTips('packing')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                🎒 Packing
+            </button>
+            <button onclick="filterTips('safety')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                🛡️ Safety
+            </button>
+            <button onclick="filterTips('culture')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                🌏 Culture
+            </button>
+            <button onclick="filterTips('budget')" class="category-btn bg-white bg-opacity-20 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 hover:bg-opacity-30">
+                💰 Budget
+            </button>
+        </div>
+    </section>
+
+    <!-- Travel Tips Grid -->
+    <section id="tips-section" class="max-w-6xl mx-auto px-4 pb-16">
+        <div id="tips-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Packing Tips -->
+            <div class="tip-card card-hover rounded-xl p-6 category-packing category-all">
+                <div class="text-4xl mb-4">🎒</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Pack Light but Smart</h3>
+                <p class="text-gray-600 mb-4">Choose versatile clothing that can be mixed and matched. Roll clothes instead of folding to save 30% more space.</p>
+                <button onclick="showTipDetails('packing1')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-safety category-all">
+                <div class="text-4xl mb-4">📋</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Document Copies</h3>
+                <p class="text-gray-600 mb-4">Keep digital and physical copies of passport, visa, insurance, and tickets in separate locations.</p>
+                <button onclick="showTipDetails('safety1')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-culture category-all">
+                <div class="text-4xl mb-4">🗣️</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Learn Local Phrases</h3>
+                <p class="text-gray-600 mb-4">Master basic greetings, "please," "thank you," and "excuse me" in the local language.</p>
+                <button onclick="showTipDetails('culture1')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-safety category-all">
+                <div class="text-4xl mb-4">📞</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Emergency Contacts</h3>
+                <p class="text-gray-600 mb-4">Save local emergency numbers, embassy contacts, and your accommodation details in your phone.</p>
+                <button onclick="showTipDetails('safety2')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-culture category-all">
+                <div class="text-4xl mb-4">🙏</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Respect Local Customs</h3>
+                <p class="text-gray-600 mb-4">Research dress codes, tipping customs, and cultural norms before visiting religious or cultural sites.</p>
+                <button onclick="showTipDetails('culture2')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-budget category-all">
+                <div class="text-4xl mb-4">💳</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Smart Money Management</h3>
+                <p class="text-gray-600 mb-4">Notify your bank of travel plans, use ATMs over currency exchange, and always have backup payment methods.</p>
+                <button onclick="showTipDetails('budget1')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-packing category-all">
+                <div class="text-4xl mb-4">🧴</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Travel-Size Essentials</h3>
+                <p class="text-gray-600 mb-4">Pack a first-aid kit, universal adapter, portable charger, and travel-size toiletries.</p>
+                <button onclick="showTipDetails('packing2')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-safety category-all">
+                <div class="text-4xl mb-4">🔒</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Stay Connected Safely</h3>
+                <p class="text-gray-600 mb-4">Use VPN on public WiFi, avoid sharing travel plans on social media, and trust your instincts.</p>
+                <button onclick="showTipDetails('safety3')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+
+            <div class="tip-card card-hover rounded-xl p-6 category-budget category-all">
+                <div class="text-4xl mb-4">🍽️</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Eat Like a Local</h3>
+                <p class="text-gray-600 mb-4">Find authentic, affordable meals by eating where locals eat. Street food can be both delicious and budget-friendly.</p>
+                <button onclick="showTipDetails('budget2')" class="text-blue-600 font-semibold hover:text-blue-800 transition-colors">
+                    Learn More →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Guide Modal -->
+    <div id="quick-guide-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-96 overflow-y-auto p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">🚀 Quick Travel Checklist</h2>
+                <button onclick="closeQuickGuide()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600">
+                    <span class="text-gray-700">Check passport expiration (6+ months validity)</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600">
+                    <span class="text-gray-700">Research visa requirements</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600">
+                    <span class="text-gray-700">Book travel insurance</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600">
+                    <span class="text-gray-700">Notify bank of travel dates</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600">
+                    <span class="text-gray-700">Download offline maps</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-blue-600">
+                    <span class="text-gray-700">Pack universal adapter</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tip Details Modal -->
+    <div id="tip-details-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="modal-title" class="text-2xl font-bold text-gray-800"></h2>
+                <button onclick="closeTipDetails()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            <div id="modal-content" class="text-gray-600 leading-relaxed"></div>
+            <button onclick="closeTipDetails()" class="mt-6 btn-primary text-white px-6 py-2 rounded-lg font-semibold w-full">
+                Got it! 👍
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll to tips section
+        function scrollToTips() {
+            document.getElementById('tips-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Show quick guide modal
+        function showQuickGuide() {
+            document.getElementById('quick-guide-modal').classList.remove('hidden');
+            document.getElementById('quick-guide-modal').classList.add('flex');
+        }
+
+        // Close quick guide modal
+        function closeQuickGuide() {
+            document.getElementById('quick-guide-modal').classList.add('hidden');
+            document.getElementById('quick-guide-modal').classList.remove('flex');
+        }
+
+        // Filter tips by category
+        function filterTips(category) {
+            const allTips = document.querySelectorAll('.tip-card');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            
+            // Update active button
+            categoryBtns.forEach(btn => {
+                btn.classList.remove('category-active');
+                btn.classList.add('bg-white', 'bg-opacity-20', 'text-white');
+            });
+            
+            event.target.classList.add('category-active');
+            event.target.classList.remove('bg-white', 'bg-opacity-20', 'text-white');
+            
+            // Show/hide tips
+            allTips.forEach(tip => {
+                if (category === 'all' || tip.classList.contains(`category-${category}`)) {
+                    tip.style.display = 'block';
+                    tip.classList.add('fade-in');
+                } else {
+                    tip.style.display = 'none';
+                }
+            });
+        }
+
+        // Tip details data
+        const tipDetails = {
+            packing1: {
+                title: "🎒 Smart Packing Strategies",
+                content: "Pack versatile pieces that work for multiple occasions. Choose a color palette of 2-3 colors that all coordinate. Roll clothes tightly and use packing cubes to maximize space. Wear your heaviest items on the plane to save luggage weight."
+            },
+            packing2: {
+                title: "🧴 Essential Travel Items",
+                content: "Always pack: universal adapter, portable charger, basic first-aid supplies, hand sanitizer, and a reusable water bottle. Keep medications in original containers and bring extra prescriptions. Pack a small laundry kit for longer trips."
+            },
+            safety1: {
+                title: "📋 Document Security",
+                content: "Scan all important documents and email them to yourself. Keep physical copies separate from originals. Use a money belt or hidden pocket for valuables. Consider leaving copies with a trusted person at home."
+            },
+            safety2: {
+                title: "📞 Emergency Preparedness",
+                content: "Save these numbers: local police, medical emergency, your country's embassy, your accommodation, and your travel insurance company. Download offline translation apps and maps. Share your itinerary with someone at home."
+            },
+            safety3: {
+                title: "🔒 Digital Safety",
+                content: "Use a VPN on public WiFi networks. Avoid posting real-time location updates on social media. Keep your phone charged and consider a backup power bank. Use hotel safes for valuables when available."
+            },
+            culture1: {
+                title: "🗣️ Language Basics",
+                content: "Learn: Hello, Please, Thank you, Excuse me, Where is...?, How much?, I don't speak [language], and Help. Download translation apps that work offline. Practice pronunciation before you go."
+            },
+            culture2: {
+                title: "🙏 Cultural Respect",
+                content: "Research local customs, dress codes, and tipping practices. Learn about religious sites' requirements. Understand local gestures and what might be considered offensive. When in doubt, observe locals and follow their lead."
+            },
+            budget1: {
+                title: "💳 Money Management",
+                content: "Notify banks of travel plans to avoid card blocks. Use ATMs affiliated with major banks for better rates. Carry multiple payment methods. Keep some cash in small bills for tips and small purchases."
+            },
+            budget2: {
+                title: "🍽️ Local Dining",
+                content: "Look for busy local spots - they usually have the best food and prices. Try lunch specials and street food. Ask locals for recommendations. Avoid tourist areas for meals when possible - prices are often inflated."
+            }
+        };
+
+        // Show tip details modal
+        function showTipDetails(tipId) {
+            const tip = tipDetails[tipId];
+            document.getElementById('modal-title').textContent = tip.title;
+            document.getElementById('modal-content').textContent = tip.content;
+            document.getElementById('tip-details-modal').classList.remove('hidden');
+            document.getElementById('tip-details-modal').classList.add('flex');
+        }
+
+        // Close tip details modal
+        function closeTipDetails() {
+            document.getElementById('tip-details-modal').classList.add('hidden');
+            document.getElementById('tip-details-modal').classList.remove('flex');
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const quickGuideModal = document.getElementById('quick-guide-modal');
+            const tipDetailsModal = document.getElementById('tip-details-modal');
+            
+            if (event.target === quickGuideModal) {
+                closeQuickGuide();
+            }
+            if (event.target === tipDetailsModal) {
+                closeTipDetails();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ec17d4d67a59cc',t:'MTc2MDQ5NzUwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

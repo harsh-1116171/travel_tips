@@ -1,0 +1,88 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    background: rgba(25, 25, 25, 0.8);
+    margin: 0;
+}
+nav ul li {
+    margin: 0 16px;
+}
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+nav ul li a:hover {
+    color: #f5b041;
+}
+/* Background images for each page */
+.bg-home {
+    background: url('images/home-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-about {
+    background: url('images/about-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-tips {
+    background: url('images/tips-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-blog {
+    background: url('images/blog-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-contact {
+    background: url('images/contact-bg.jpg') no-repeat center center/cover fixed;
+}
+.centered {
+    max-width: 600px;
+    margin: 100px auto 0 auto;
+    background: rgba(0,0,0,0.5);
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+form label {
+    display: block;
+    margin-bottom: 8px;
+}
+form input, form textarea {
+    margin-top: 4px;
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+}
+form button {
+    margin-top: 12px;
+    padding: 8px 18px;
+    background: #f5b041;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+}
+form button:hover {
+    background: #e67e22;
+}
+.bg-home {
+    background: url('img3.jpg') no-repeat center center/cover fixed;
+}
+.bg-about {
+    background: url('images/about-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-tips {
+    background: url('images/tips-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-blog {
+    background: url('images/blog-bg.jpg') no-repeat center center/cover fixed;
+}
+.bg-contact {
+    background: url('images/contact-bg.jpg') no-repeat center center/cover fixed;
+}
